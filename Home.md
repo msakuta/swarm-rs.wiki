@@ -65,3 +65,8 @@ fn bsearch_collision(obj1, motion, obj2) -> bool {
    }
 }
 ```
+
+The result looks like this.
+It does not have intersection at all.
+
+![image](https://user-images.githubusercontent.com/2798715/204154575-1aaff40c-e2e9-4e28-a768-5406525dc4c2.png)
