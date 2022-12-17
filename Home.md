@@ -5,9 +5,49 @@
 We use Delaunay triangulation to find a global path.
 It is very fast, but can only work for static obstacles that are known ahead of time.
 
-## RRT* path finding
+## Random Tree based path finding
 
-We use RRT* algorithm (sort of) to avoid dynamic objects.
+We use algorithms with randomly sampled tree to avoid dynamic objects.
+The type of the algorithm is called `Sampler` and implemented as a trait.
+
+* ForwardKinematicSampler
+* RRT
+* RRT*
+
+### ForwardKinematicSampler
+
+This is a simple kinematic based forward prediction from randomly chosen steering and drive speed.
+
+![Swarm-rs 2022-12-17 14-20-24_edit](https://user-images.githubusercontent.com/2798715/208226898-72ee6993-bf41-448d-babf-83d5eb25106f.gif)
+
+While it guarantees feasible path for noholonomic constrained drive system and very cheap to compute, it is very slow to find the solution.
+
+
+### RRT
+
+A Rapidly exploring Random tree, abbreviated as RRT, is a kind of random tree that can find a solution _much_ faster than ForwardKinematicSampler with the same number of iterations.
+It has also a nice statistical property that the whole search space is covered asymptotically.
+
+![Swarm-rs 2022-12-17 14-32-07_edit](https://user-images.githubusercontent.com/2798715/208227152-96ecccbf-73f0-4383-9eeb-6c7bdce1d7b8.gif)
+
+However, it is not guaranteed to be optimal or feasible fro nonholonomic system.
+Also, once the solution is found, it will never be refined further, even if we continue searching.
+
+
+### RRT*
+
+An improvement over RRT, RRT* is an algorithm that can "refine" the existing search tree.
+It generate more or less "smooth" path, but it is not guaranteed to be feasible path in nonholonomic constraint.
+
+
+![Swarm-rs 2022-12-17 14-39-53_edit](https://user-images.githubusercontent.com/2798715/208227409-09c68ad0-8db6-4b2a-a969-633f51bcca2d.gif)
+
+It requires querying neighboring nodes quickly, so I use grid map to optimize it.
+
+
+## Collision detection
+
+In avoidance, we need to detect collision (interesction with predicted motion between agents).
 
 ### Binary search collision checking
 
