@@ -2,13 +2,18 @@
 
 ## Navigation mesh path finding
 
-We use Delaunay triangulation to find a global path.
+We use navigation mesh built from the static map to find a global path..
+The mesh is built with an algorithm called Delaunay triangulation.
 It is very fast, but can only work for static obstacles that are known ahead of time.
+
+![Swarm-rs 2022-12-17 17-35-58_edit](https://user-images.githubusercontent.com/2798715/208233706-0ff9f0ed-acaa-46c0-87db-ccc774f166f0.gif)
+
+We need a dynamic path finding algorithm for avoidance.
 
 ## Random Tree based path finding
 
 We use algorithms with randomly sampled tree to avoid dynamic objects.
-The type of the algorithm is called `Sampler` and implemented as a trait.
+The type of the algorithm is called `StateSampler` and implemented as a trait.
 
 * ForwardKinematicSampler
 * RRT
