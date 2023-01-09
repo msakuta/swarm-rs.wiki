@@ -3,12 +3,38 @@
 ## Navigation mesh path finding
 
 We use navigation mesh built from the static map to find a global path..
-The mesh is built with an algorithm called Delaunay triangulation.
+
+### Triangulation mesh
+
+One of the ways to build the navigation mesh is with an algorithm called Delaunay triangulation.
 It is very fast, but can only work for static obstacles that are known ahead of time.
 
 ![Swarm-rs 2022-12-17 17-35-58_edit](https://user-images.githubusercontent.com/2798715/208233706-0ff9f0ed-acaa-46c0-87db-ccc774f166f0.gif)
 
+The advantage of Delaunay triangulation is that it can "fit" to the border shape of occupied cells, so it can generate very sparse navigation graph even in a complex environment.
+
+![image](https://user-images.githubusercontent.com/2798715/211263110-d20760ab-ea4b-4e6c-8839-4f95dcdb0575.png)
+
+However, it is very costly to compute Delaunay triangulation, so we cannot run it every tick.
 We need a dynamic path finding algorithm for avoidance.
+
+
+### Quad tree mesh
+
+Another way of building the navigation mesh is to use quad tree.
+The advantage of quad tree is that it is inherently local, which means you don't have to look at the next cells to determine the cell size you are currently looking at.
+It may open up a possibility to update the mesh in real time with moving obstacles, if we can achieve dynamic update based on only moved objects.
+
+Another good thing about quad tree is that it doesn't have to simplify the border lines like triangulation.
+
+The downside of quad tree is that it tends to have more graph nodes than triangulation, so the amount of memory to store the mesh and the cost of searching a path tend to be larger.
+
+![image](https://user-images.githubusercontent.com/2798715/211260262-bbbc210b-311e-4422-bdb7-62523e781e79.png)
+
+Although it is less space efficient, it can generate decently sparse search graph.
+
+![image](https://user-images.githubusercontent.com/2798715/211263470-2dde8001-7cd5-4450-98f6-a821bf75f7e5.png)
+
 
 ## Random Tree based path finding
 
