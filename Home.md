@@ -35,6 +35,19 @@ Although it is less space efficient, it can generate decently sparse search grap
 
 ![image](https://user-images.githubusercontent.com/2798715/211263470-2dde8001-7cd5-4450-98f6-a821bf75f7e5.png)
 
+### Dynamic update of quad tree
+
+We can update the quad tree every tick relatively cheaply.
+This will allow us to make global path planning work with dynamic obstacles.
+
+In the picture below, green squares are free leaves, red are static obstacles and purple are dynamic obstacles.
+You can see that individual agent tend to choose a different path from the others since the same path tend to intersect with each other.
+
+![image](https://user-images.githubusercontent.com/2798715/214132497-8cad42db-3a47-43c8-8651-a36cfb30e030.png)
+
+This method seems the best approach so far, since the random tree based approach descibed later tend to be more costly, and they don't scale well for many agents.
+With quad tree navigation mesh, it needs to be updated only once in a tick, and all the agents can take advantage of that to make globally valid path.
+
 
 ## Random Tree based path finding
 
