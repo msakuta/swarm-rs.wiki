@@ -49,11 +49,12 @@ This method seems the best approach so far, since the random tree based approach
 With quad tree navigation mesh, it needs to be updated only once in a tick, and all the agents can take advantage of that to make globally valid path.
 
 
-### Dynamic update of QTree
+### Efficient update by changed cells
 
 Now we update only parts of navigation mesh around the map that has changes.
 In the video below, only the flashing cells are considered in map update.
 It reduces the amount of computation significantly.
+In my environment, it reduces from ~1ms to 0.05ms.
 
 ![swarm-rs5](https://user-images.githubusercontent.com/2798715/215271788-8b86b979-75f0-477f-9179-00ac40510bc1.gif)
 
