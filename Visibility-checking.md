@@ -20,6 +20,11 @@ One obvious way to work around this is to ignore the blockage of vision and refr
 
 ![image](https://user-images.githubusercontent.com/2798715/222942226-2f58e605-34ab-48a1-b8d7-7b68b6d82ede.png)
 
+But it is extremely fast, since it only checks Euclidean distance.
+With 15 pixels radius vision, it takes 2.6 microseconds to update for each entity.
+
+![image](https://user-images.githubusercontent.com/2798715/222950347-22e02e36-c8b4-421d-8438-7420cc90ef1a.png)
+
 
 ## Solution 2: Use graph search algorithm
 
@@ -31,4 +36,18 @@ But it is static information, so it can be cached to a shared table.
 
 ![image](https://user-images.githubusercontent.com/2798715/222945982-9269ba63-d14f-4768-960e-7febe06eae91.png)
 
+## Solution 3: Use inverse lookup table for accurate raycasting
 
+Solution 2 works fine, but it's not very accurate, because it only incorporates effects of rays with multiple of 45 degrees.
+
+What we can do instead is cast rays to each pixel in the range, but it would require a lot of computation.
+So we can introduce a reverse map of ray casting, i.e. a table of pixels that would be occluded if the pixel was an obstacle.
+This table can be cached for all entities having the same visibility distance.
+
+It is difficult to visualize, but below is a plot of this reverse map that is used to put flags to invisible pixels.
+
+![image](https://user-images.githubusercontent.com/2798715/222950231-331da584-7499-4f6f-9f56-2afc84d596b7.png)
+
+It is reasonably fast. It takes about 80 microseconds per entity.
+
+![image](https://user-images.githubusercontent.com/2798715/222950586-94be3e0b-ee6c-4936-b91f-58879e2028cc.png)
