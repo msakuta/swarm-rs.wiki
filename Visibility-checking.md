@@ -1,0 +1,21 @@
+We want to limit the vision of agents within line of sight not blocked by obstacles.
+
+# Raycasting issue
+
+We want to simulate blocked vision by obstacles. Raycasting is a way to check visibility of a point from any other point. So we can cast rays to the each pixel along the circle with the vision range as the radius to check every pixel in vision range. However, it can miss some pixels in the circle.
+
+If we plot the rays, we can see like this:
+
+![image](https://user-images.githubusercontent.com/2798715/222941621-26d2a892-de1c-4622-8fc1-fe6580feb457.png)
+
+Also, we have a lot of duplicate checks. In the visualization below, pink circles represent duplicate checks of visible points. The circles' area are proportional to the number of checks.
+
+![image](https://user-images.githubusercontent.com/2798715/222941953-a1edc930-9c17-479a-8d70-561d2bdb86ad.png)
+
+![image](https://user-images.githubusercontent.com/2798715/222942090-d12b515d-4199-4aa4-a021-0796788be250.png)
+
+## Solutions
+
+One way to work around this is to ignore the blockage of vision and refresh every pixel inside vision range. This would certainly work without the issues above, but it looks _less cool_.
+
+![image](https://user-images.githubusercontent.com/2798715/222942226-2f58e605-34ab-48a1-b8d7-7b68b6d82ede.png)
