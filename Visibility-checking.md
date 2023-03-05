@@ -14,8 +14,21 @@ Also, we have a lot of duplicate checks. In the visualization below, pink circle
 
 ![image](https://user-images.githubusercontent.com/2798715/222942090-d12b515d-4199-4aa4-a021-0796788be250.png)
 
-## Solutions
+## Solution 1: Ignore line of sight
 
-One way to work around this is to ignore the blockage of vision and refresh every pixel inside vision range. This would certainly work without the issues above, but it looks _less cool_.
+One obvious way to work around this is to ignore the blockage of vision and refresh every pixel inside vision range. This would certainly work without the issues above, but it looks _less cool_.
 
 ![image](https://user-images.githubusercontent.com/2798715/222942226-2f58e605-34ab-48a1-b8d7-7b68b6d82ede.png)
+
+
+## Solution 2: Use graph search algorithm
+
+An observation is that an obstacle pixel occludes all pixels behind it.
+We can utilize this fact by skipping raycasting behind obstacles.
+In order to do so, we need to know which pixel is in front of it.
+It is not cheap to find out, because essentially you need to try casting a ray to find it.
+But it is static information, so it can be cached to a shared table.
+
+![image](https://user-images.githubusercontent.com/2798715/222945982-9269ba63-d14f-4768-960e-7febe06eae91.png)
+
+
