@@ -1,5 +1,8 @@
 We want to limit the vision of agents within line of sight not blocked by obstacles.
 
+![swarm-rs-raycast](https://user-images.githubusercontent.com/2798715/222954920-7d557eb9-7398-4385-8e19-94d6719131e4.gif)
+
+
 # Raycasting issue
 
 We want to simulate blocked vision by obstacles. Raycasting is a way to check visibility of a point from any other point. So we can cast rays to the each pixel along the circle with the vision range as the radius to check every pixel in vision range. However, it can miss some pixels in the circle.
@@ -51,3 +54,14 @@ It is difficult to visualize, but below is a plot of this reverse map that is us
 It is reasonably fast, although not as fast as ignoring line of sight. It takes about 80 microseconds per entity.
 
 ![image](https://user-images.githubusercontent.com/2798715/222950586-94be3e0b-ee6c-4936-b91f-58879e2028cc.png)
+
+
+## Optimization: cache last visibility map if the position is the same
+
+We can further optimize the algorithm by caching the last used visibility map.
+Agents move between pixels only so often, so just using the map from previous frame will reduce the computation.
+
+Now it takes 10 microseconds per entity.
+
+![image](https://user-images.githubusercontent.com/2798715/222954990-839ab270-b8bb-44ce-8b79-150c4e616706.png)
+
