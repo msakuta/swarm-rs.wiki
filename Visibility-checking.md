@@ -46,8 +46,8 @@ This table can be cached for all entities having the same visibility distance.
 
 It is difficult to visualize, but below is a plot of this reverse map that is used to put flags to invisible pixels.
 
-![image](https://user-images.githubusercontent.com/2798715/222950231-331da584-7499-4f6f-9f56-2afc84d596b7.png)
+![image](https://user-images.githubusercontent.com/2798715/222951664-12e711a5-92c4-4174-a373-808c4ffd97e8.png)
 
-It is reasonably fast. It takes about 80 microseconds per entity.
+It is reasonably fast, although not as fast as ignoring line of sight. It takes about 80 microseconds per entity.
 
 ![image](https://user-images.githubusercontent.com/2798715/222950586-94be3e0b-ee6c-4936-b91f-58879e2028cc.png)
