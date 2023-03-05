@@ -2,12 +2,26 @@ We want to limit the vision of agents within line of sight not blocked by obstac
 
 ![swarm-rs-raycast](https://user-images.githubusercontent.com/2798715/222954920-7d557eb9-7398-4385-8e19-94d6719131e4.gif)
 
+However, we want to calculate it _very quickly_, because we are going to simulate hundreds of agents at the same time.
 
 # Raycasting issue
 
-We want to simulate blocked vision by obstacles. Raycasting is a way to check visibility of a point from any other point. So we can cast rays to the each pixel along the circle with the vision range as the radius to check every pixel in vision range. However, it can miss some pixels in the circle.
+The very first idea I came up with is to cast rays to the circle with the radius equal to vision range.
+The pixels along the ray would be marked visible if the ray didn't hit an obstacle until that point.
+We can iterate points to cast rays to by [Midpoint circle algorithm](https://en.wikipedia.org/wiki/Midpoint_circle_algorithm) very quickly.
 
-If we plot the rays, we can see like this:
+However, as you can see in the image below, not all pixels are marked visible (light blue).
+
+![image](https://user-images.githubusercontent.com/2798715/222955745-7861b8a2-2a4d-4afe-bf46-1b612b167d4e.png)
+
+BTW, I found a cool optical illusion when 2 entities are close together.
+All rays are straight lines, but they look curved!
+
+![image](https://user-images.githubusercontent.com/2798715/222955997-ea22b900-d248-4bd9-b65c-625f18fb97b3.png)
+
+Raycasting actually uses linear interpolation to pick pixels along the way.
+It does not necessary fill the space inside circle.
+It is more visible if we plot the actual trajectory of the ray rounded to pixels.
 
 ![image](https://user-images.githubusercontent.com/2798715/222941621-26d2a892-de1c-4622-8fc1-fe6580feb457.png)
 
