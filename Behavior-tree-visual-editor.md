@@ -34,6 +34,10 @@ I tried to visualize it, but it was way too messy.
 
 ![image](https://user-images.githubusercontent.com/2798715/230787891-93475eac-b4d7-447b-8a69-664d63e1ce8f.png)
 
+It's so huge and messy that I couldn't fit to a screenshot.
+
+![messy-behavior-tree](https://user-images.githubusercontent.com/2798715/230789111-722df0c3-7b5e-4129-a13c-35da02591570.gif)
+
 Now, what we can do is to group subtrees in a foldable node (indicated by a node with double frames) and let the user click and expand it.
 In this way, you don't have to deal with the entire tree at once.
 
