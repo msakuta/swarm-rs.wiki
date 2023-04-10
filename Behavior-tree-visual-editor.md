@@ -22,7 +22,7 @@ A bit easier problem to approach is the node monitoring.
 It is also implemented in Groot.
 You can connect to a running behavior tree and show each node status in the visualizer.
 
-In the exxample below, nodes with green background mean they have succeeded in the last tick, red mean failed, and dark yellow mean they haven't ticked yet.
+In the example below, nodes with green background mean they have succeeded in the last tick, red mean failed, and dark yellow mean they haven't ticked yet.
 
 ![image](https://user-images.githubusercontent.com/2798715/230787593-528f9d7e-1e28-45c8-b104-b9037f9794bc.png)
 
@@ -53,7 +53,7 @@ So, if you try to expand subtrees to check the leaf nodes in a deep calls to sub
 ## Scaling issue
 
 One particularly annoying thing about egui is that it doesn't provide Affine tansformation, so you cannot zoom in/out to arbitrary scale by mouse wheel or something.
-I'm providing with these 3 options for the scale, but I can't do much better, because font size does not scale linearly to the bounding box size of the text.
+I'm providing with these 3 options for the scale, but I can't do much better, because font size does not scale linearly with the bounding box size of the text.
 
 ![image](https://user-images.githubusercontent.com/2798715/230788465-5f002963-ac3e-43be-ac35-c201cb181321.png)
 
