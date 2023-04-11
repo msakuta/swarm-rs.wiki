@@ -38,6 +38,8 @@ It's so huge and messy that I couldn't fit to a screenshot.
 
 ![messy-behavior-tree](https://user-images.githubusercontent.com/2798715/230789111-722df0c3-7b5e-4129-a13c-35da02591570.gif)
 
+## Subtree folding
+
 Now, what we can do is to group subtrees in a foldable node (indicated by a node with double frames) and let the user click and expand it.
 In this way, you don't have to deal with the entire tree at once.
 
@@ -50,6 +52,11 @@ The iamge below is after clicking a subtree node.
 However, the same subtree that are reused in multiple places cannot be factored to a single subtree pane, because the node status can be different among instances of the subtree.
 So, if you try to expand subtrees to check the leaf nodes in a deep calls to subtrees, you will end up with a huge tree.
 
+We can also show borders around expanded subtrees to indicate the boundary more clearly.
+
+![image](https://user-images.githubusercontent.com/2798715/231214836-b2093739-c56f-4243-9fda-049c82d217f4.png)
+
+
 ## Scaling issue
 
 One particularly annoying thing about egui is that it doesn't provide Affine tansformation, so you cannot zoom in/out to arbitrary scale by mouse wheel or something.
@@ -58,3 +65,5 @@ I'm providing with these 3 options for the scale, but I can't do much better, be
 ![image](https://user-images.githubusercontent.com/2798715/230788465-5f002963-ac3e-43be-ac35-c201cb181321.png)
 
 If you try to scale by a linear factor of mouse wheel, the scale will mess up and your viewport will jump to somewhere far away.
+
+
