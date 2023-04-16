@@ -66,4 +66,13 @@ I'm providing with these 3 options for the scale, but I can't do much better, be
 
 If you try to scale by a linear factor of mouse wheel, the scale will mess up and your viewport will jump to somewhere far away.
 
+https://user-images.githubusercontent.com/2798715/232289157-79347d82-c230-4c25-8ba9-55c6f6115854.mp4
 
+
+## Minimap
+
+We introduce a minimap on top right corner of the behavior tree visualizer, in order to mitigate the problem of navigating a huge tree. You can jump to an arbitrary position in the tree by clicking on it.
+
+![image](https://user-images.githubusercontent.com/2798715/232287834-10ce28ea-2e80-4251-9556-a0e3bf6890b5.png)
+
+https://user-images.githubusercontent.com/2798715/232288319-40695e3f-5550-499e-be01-5c5c0870bfd4.mp4
