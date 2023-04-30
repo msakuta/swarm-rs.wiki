@@ -4,6 +4,13 @@ We want to limit the vision of agents within line of sight not blocked by obstac
 
 However, we want to calculate it _very quickly_, because we are going to simulate hundreds of agents at the same time.
 
+# References
+
+These are great articles:
+
+* Line of sight raycasting: https://www.redblobgames.com/articles/visibility/
+* Bresenham vs. Raycasting: https://samdriver.xyz/article/line-of-sight-on-grid
+
 # Raycasting issue
 
 The very first idea I came up with is to cast rays to the circle with the radius equal to vision range.
